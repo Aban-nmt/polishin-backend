@@ -17,11 +17,21 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 
 // ── CORS ──
 app.use(cors({
-  origin: [
-    process.env.CLIENT_URL,
-    'http://localhost:5500',
-    'http://127.0.0.1:5500',
-  ].filter(Boolean),
+  origin: function(origin, callback) {
+    // Allow requests with no origin (mobile apps, curl, etc.)
+    if (!origin) return callback(null, true);
+    const allowed = [
+      process.env.CLIENT_URL,
+      'http://localhost:5500',
+      'http://127.0.0.1:5500',
+      'http://localhost:3000',
+      'https://aban-nmt.github.io',
+    ].filter(Boolean);
+    if (allowed.includes(origin) || origin.endsWith('.github.io')) {
+      return callback(null, true);
+    }
+    return callback(null, true); // Allow all for now, restrict later
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
