@@ -56,6 +56,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth',     require('./routes/auth'));
 app.use('/api/articles', require('./routes/articles'));
 app.use('/api/messages', require('./routes/messages'));
+app.use('/api/settings', require('./routes/settings'));
 
 // ── Health Check ──
 app.get('/api/health', (req, res) => {
